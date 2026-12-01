@@ -5,6 +5,7 @@ import esphome.codegen as cg
 from esphome.components import uart
 from esphome.components.const import CONF_RTS_PIN
 from esphome.components.esp32 import add_idf_component
+from esphome.config_helpers import filter_source_files_from_defines
 import esphome.config_validation as cv
 from esphome.const import (
     CONF_BAUD_RATE,
@@ -40,6 +41,8 @@ _LOGGER_HW_UART_TO_NUM = {
 dmx_ns = cg.esphome_ns.namespace("dmx")
 DMXComponent = dmx_ns.class_("DMXComponent", cg.Component)
 DMXMode = dmx_ns.enum("DMXMode", is_class=True)
+
+FILTER_SOURCE_FILES = filter_source_files_from_defines({"dmx_light.cpp": "USE_LIGHT"})
 
 MODE_TO_ENUM = {
     MODE_RX: DMXMode.DMX_MODE_RX,
