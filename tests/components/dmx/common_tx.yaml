@@ -8,6 +8,14 @@ dmx:
   rx_pin: ${dmx_rx_pin}
   tx_interval: ${dmx_tx_interval}
 
+# DMX output-Number
+number:
+  - platform: dmx
+    dmx_id: dmx_bus
+    channels:
+      - channel: 7
+        name: "DMX Out 7"
+
 # DMX Lights
 light:
   - platform: dmx
