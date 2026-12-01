@@ -1,0 +1,9 @@
+# Shared DMX TX configuration
+
+dmx:
+  id: dmx_bus
+  mode: tx
+  uart_num: ${dmx_uart_num}
+  tx_pin: ${dmx_tx_pin}
+  rx_pin: ${dmx_rx_pin}
+  tx_interval: ${dmx_tx_interval}
